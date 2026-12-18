@@ -13,7 +13,7 @@ from prompts import SYSTEM_PROMPT, USER_PROMPT
 # Override them with MODEL_NAME and FALLBACK_MODEL in Streamlit secrets.
 DEFAULTS = {
     "gemini": ("gemini-2.5-flash", "gemini-2.5-flash-lite"),
-    "groq": ("qwen/qwen3.8-27b", None),
+    "groq": ("qwen/qwen3.8-27b", "openai/gpt-oss-120b"),
 }
 
 JSON_FIELDS_NOTE = (
