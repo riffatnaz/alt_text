@@ -6,7 +6,7 @@ import streamlit as st
 
 from describer import completeness_check, describe_image
 
-MAX_IMAGES = 6
+MAX_IMAGES = 1
 
 st.set_page_config(page_title="Image Alt-Text Generator", page_icon="🖼️", layout="wide")
 
