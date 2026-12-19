@@ -12,7 +12,7 @@ from prompts import SYSTEM_PROMPT, USER_PROMPT
 # (main model, fallback model) for each provider. Model names change.
 # Override them with MODEL_NAME and FALLBACK_MODEL in Streamlit secrets.
 DEFAULTS = {
-    "gemini": ("gemini-2.5-flash", "gemini-2.5-flash-lite"),
+    "gemini": ("gemini-3.5-flash-lite", "gemini-3.8-flash"),
     "groq": ("qwen/qwen3.8-27b", None),
 }
 
