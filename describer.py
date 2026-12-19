@@ -13,7 +13,7 @@ from prompts import SYSTEM_PROMPT, USER_PROMPT
 # Override them with MODEL_NAME and FALLBACK_MODEL in Streamlit secrets.
 DEFAULTS = {
     "gemini": ("gemini-2.5-flash", "gemini-2.5-flash-lite"),
-    "groq": ("qwen/qwen3.8-27b", "openai/gpt-oss-120b"),
+    "groq": ("qwen/qwen3.8-27b", None),
 }
 
 JSON_FIELDS_NOTE = (
@@ -98,7 +98,7 @@ def _call_groq(image_bytes: bytes, mime: str, api_key: str, model: str) -> AltTe
             },
         ],
         temperature=0.2,
-        max_completion_tokens=4096,
+        max_completion_tokens=2500,
         response_format={"type": "json_object"},
     )
     return parse_json_reply(response.choices[0].message.content)
