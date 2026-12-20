@@ -1,0 +1,6 @@
+# Set per theme: a colour under plain [theme] would turn off the automatic dark mode
+[theme.light]
+primaryColor = "#1d4ed8"
+
+[theme.dark]
+primaryColor = "#2563eb"

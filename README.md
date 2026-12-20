@@ -12,6 +12,7 @@ The app supports Gemini (default) and Groq.
 | File | Purpose |
 | --- | --- |
 | `app.py` | Streamlit interface |
+| `branding.py` | Altify logo, welcome screen, page header and page styles |
 | `results_view.py` | Layout of the results: language tabs, description cards, detected text |
 | `speech.py` | Play, pause, resume and stop controls. Reads English aloud in the browser |
 | `tts.py` | Makes the Urdu audio: downloads and runs the speech model, prepares text for it |
