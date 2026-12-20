@@ -5,26 +5,13 @@ import uuid
 import streamlit as st
 
 from describer import completeness_check, describe_image
+from results_view import LANGUAGES, LONG, SHORT, STYLES, render_result
 
 MAX_IMAGES = 1
 
 st.set_page_config(page_title="Image Alt-Text Generator", page_icon="🖼️", layout="wide")
 
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap');
-    textarea[aria-label^="Urdu"] {
-        direction: rtl;
-        text-align: right;
-        font-family: 'Noto Nastaliq Urdu', serif;
-        line-height: 2.2;
-        font-size: 1.1rem;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+st.markdown(STYLES, unsafe_allow_html=True)
 
 
 def secret(name: str, default: str | None = None) -> str | None:
@@ -91,45 +78,9 @@ if generate and files:
         time.sleep(1)  # gentle on free-tier rate limits
     progress.progress(1.0, text="Done")
 
+languages = [code for code, info in LANGUAGES.items() if language in ("Both", info["name"])]
+kinds = {"Both": [SHORT, LONG], "Short alt text": [SHORT], "Long description": [LONG]}[length]
+
 for item in st.session_state.results:
     st.divider()
-    left, right = st.columns([1, 2])
-    left.image(item["image"], caption=item["name"], use_container_width=True)
-
-    if "error" in item:
-        right.error(f"Could not describe this image. {item['error']}")
-        continue
-
-    data = item["data"]
-    right.markdown(f"**Image type:** {data.image_type}")
-
-    if item["missing_numbers"]:
-        right.warning(
-            "Numbers found in the image text but missing from the long descriptions: "
-            + ", ".join(item["missing_numbers"])
-            + ". Check these."
-        )
-    if data.uncertain_parts:
-        right.warning("The model was unsure about: " + "; ".join(data.uncertain_parts))
-
-    fields = []
-    if language in ("Both", "English"):
-        if length in ("Both", "Short alt text"):
-            fields.append(("English short alt text", data.short_alt_en, 80))
-        if length in ("Both", "Long description"):
-            fields.append(("English long description", data.long_desc_en, 220))
-    if language in ("Both", "Urdu"):
-        if length in ("Both", "Short alt text"):
-            fields.append(("Urdu short alt text", data.short_alt_ur, 100))
-        if length in ("Both", "Long description"):
-            fields.append(("Urdu long description", data.long_desc_ur, 260))
-
-    for label, value, height in fields:
-        text = right.text_area(label, value=value, height=height, key=f"{item['id']}_{label}")
-        with right.expander(f"Copy: {label}"):
-            st.code(text, language=None, wrap_lines=True)
-
-    if data.visible_text:
-        with right.expander("Text the model read from the image"):
-            for line in data.visible_text:
-                st.write(f"- {line}")
+    render_result(item, languages, kinds)
