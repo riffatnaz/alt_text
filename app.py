@@ -4,13 +4,15 @@ import uuid
 
 import streamlit as st
 
+from branding import LOGO_PATH, NAME, show_header, show_welcome
 from describer import completeness_check, describe_image
 from results_view import LANGUAGES, LONG, SHORT, STYLES, render_result
 
 MAX_IMAGES = 1
 
-st.set_page_config(page_title="Image Alt-Text Generator", page_icon="🖼️", layout="wide")
+st.set_page_config(page_title=NAME, page_icon=str(LOGO_PATH), layout="wide")
 
+show_welcome()
 st.markdown(STYLES, unsafe_allow_html=True)
 
 
@@ -30,8 +32,8 @@ fallback = secret("FALLBACK_MODEL")
 if "results" not in st.session_state:
     st.session_state.results = []
 
-st.title("Image Alt-Text Generator")
-st.caption("Upload charts, diagrams or infographics. Get a description in Urdu and English. Check it, edit it, copy it.")
+show_header()
+st.markdown("Upload a chart, diagram or infographic to get a description in English and Urdu. Then check it, edit it, copy it or listen to it.")
 st.info(
     "Review every description before you post it. The model can misread small details. "
     "Upload only images you are happy to send to a third-party AI service."
@@ -41,12 +43,14 @@ if not api_key:
     st.error(f"No API key found. Add {key_name} to Streamlit secrets. See the README.")
     st.stop()
 
+st.header("1. Upload an image", anchor=False)
 files = st.file_uploader(
-    f"Upload up to {MAX_IMAGES} images",
+    f"Image file (up to {MAX_IMAGES})",
     type=["png", "jpg", "jpeg", "webp"],
     accept_multiple_files=True,
 )
 
+st.header("2. Choose your description", anchor=False)
 col_a, col_b = st.columns(2)
 language = col_a.radio("Language", ["Both", "English", "Urdu"], horizontal=True)
 length = col_b.radio("Length", ["Both", "Short alt text", "Long description"], horizontal=True)
@@ -55,9 +59,12 @@ if files and len(files) > MAX_IMAGES:
     st.warning(f"Only the first {MAX_IMAGES} images will be processed.")
     files = files[:MAX_IMAGES]
 
-c1, c2 = st.columns([1, 5])
-generate = c1.button("Generate", type="primary", disabled=not files)
-if c2.button("Clear results"):
+actions = st.container(horizontal=True, key="actions")
+generate = actions.button("Generate description", type="primary", disabled=not files)
+clear = actions.button("Clear results")
+# One element either way, so the results below keep their place
+st.caption("Upload an image to turn on the Generate description button." if not files else "")
+if clear:
     st.session_state.results = []
     st.rerun()
 
